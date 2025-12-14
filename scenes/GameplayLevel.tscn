@@ -1,0 +1,47 @@
+[gd_scene load_steps=8 format=3 uid="uid://e0m4o7p1r6s8t"]
+
+[ext_resource type="Script" path="res://scenes/GameplayLevel.gd" id="1_gameplaylevel"]
+[ext_resource type="Script" path="res://scenes/RTSCamera.gd" id="2_rtscamera"]
+[ext_resource type="Script" path="res://scenes/PlayerController.gd" id="3_playercontroller"]
+[ext_resource type="PackedScene" uid="uid://c5h8j9k2m4n6p" path="res://scenes/PossessionUI.tscn" id="4_possessionui"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_1"]
+size = Vector2(50, 50)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1"]
+size = Vector3(50, 0.1, 50)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.3, 0.5, 0.3, 1)
+
+[node name="GameplayLevel" type="Node3D"]
+script = ExtResource("1_gameplaylevel")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, -0.75, 0.433013, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Floor" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("PlaneMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_1")
+
+[node name="RTSCamera" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("2_rtscamera")
+
+[node name="Camera3D" type="Camera3D" parent="RTSCamera"]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 15, 10)
+current = true
+fov = 60.0
+
+[node name="PlayerController" type="Node" parent="."]
+script = ExtResource("3_playercontroller")
+
+[node name="PossessionUI" parent="." instance=ExtResource("4_possessionui")]
